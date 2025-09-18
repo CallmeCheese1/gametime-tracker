@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
 import { Platform, StyleSheet } from 'react-native';
+import { Button } from 'react-native'
 
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 
 export default function HomeScreen() {
   return (
@@ -43,12 +44,20 @@ export default function HomeScreen() {
           </Link.Trigger>
           <Link.Preview />
           <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
+            <Link.MenuAction 
+              title="Action" 
+              icon="cube" 
+              onPress={() => alert('Action pressed')} 
+            />
+
             <Link.MenuAction
               title="Share"
               icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
+              onPress={() => alert('Share pressed! Tell your friends! Tell them all about the decaying sustainability of their furloughed realities.')}
             />
+
+
+
             <Link.Menu title="More" icon="ellipsis">
               <Link.MenuAction
                 title="Delete"
@@ -56,24 +65,51 @@ export default function HomeScreen() {
                 destructive
                 onPress={() => alert('Delete pressed')}
               />
+
+              <Link.Menu title="Even More" icon="ellipsis">
+
+                <Link.MenuAction
+                  title="Duplicate"
+                  icon="doc.on.doc"
+                  onPress={() => alert('Duplicate pressed')}
+                />
+
+                <Link.Menu title="Domain Expansion" icon="ellipsis">
+
+                  <Link.MenuAction
+                    title="Duplicate"
+                    icon="doc.on.doc"
+                    onPress={() => alert('Duplicate pressed')}
+                  />
+
+                </Link.Menu>
+
+              </Link.Menu>
+
             </Link.Menu>
+
           </Link.Menu>
         </Link>
 
         <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+          Tap the Explore tab to learn more about what's included in this starter app.
         </ThemedText>
+
+        {/* Let's see if we can add a button to a second Modal page, with an image and a button to go to a third page that you create. */}
+
+        <Button
+          title="Press Me!"
+          onPress={() => router.push('/modal2') }
+        />
       </ThemedView>
+
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
         <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+          When you're ready, run <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current <ThemedText type="defaultSemiBold">app</ThemedText> to <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
       </ThemedView>
+
     </ParallaxScrollView>
   );
 }
